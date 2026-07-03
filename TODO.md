@@ -1,0 +1,40 @@
+# TODO - Leave Management Enhancements
+
+- [ ] Add MongoDB schema fields to `users`:
+  - register_number
+  - department
+  - leave_quota_per_year (leave balance)
+- [ ] Update MongoDB schema fields to `leaves`:
+  - days_requested
+  - approved_deducted (bool) and/or balance_deducted
+- [ ] Update `templates/register.html` (student registration) to include manual inputs for:
+  - register_number, department, leave_quota_per_year
+- [ ] Update `templates/create_staff.html` if needed (register_number/department fields, consistent model)
+- [ ] Update `routes/auth.py` to persist the new user fields on registration.
+- [ ] Implement leave balance validation in `routes/leave.py` (/apply):
+  - calculate days_requested from dates
+  - check available balance
+  - block application if insufficient with required message
+- [ ] Implement balance deduction on approval in `routes/staff.py`:
+  - deduct only when changing status Pending -> Approved
+  - record audit event
+- [ ] Add audit log collection + write audit events on:
+  - staff approved/rejected
+  - admin/staff created
+- [ ] Implement admin/staff search & filters on dashboards:
+  - student name, register_number, department
+  - status
+  - date range
+- [ ] Add admin analytics cards + Chart.js:
+  - total students, pending/approved/rejected counts
+  - pie chart + bar chart (monthly trend)
+- [ ] Add student analytics on `user_dashboard.html` + Chart.js:
+  - status counts, average leave days, monthly trend
+- [ ] Add leave calendar view in admin dashboard using FullCalendar.js:
+  - month view with user names per day
+- [ ] Ensure templates are updated and routes render the new UI
+- [ ] Manual test flows:
+  - insufficient balance blocks apply
+  - approval deducts balance
+  - dashboards show charts/filters/audit
+

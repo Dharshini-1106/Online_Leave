@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow">
+            <div class="card-header bg-dark text-white">
+                <h4 class="mb-0">Admin Dashboard - All Student Leave Applications</h4>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <h5>Admin Actions:</h5>
+                    <a href="{{ url_for('admin.create_staff') }}" class="btn btn-info btn-sm me-2">Create Staff Account</a>
+                </div>
+                <div class="mb-3">
+                    <h5>Report Downloads:</h5>
+                    <a href="{{ url_for('admin.download_approved_pdf') }}" class="btn btn-success btn-sm me-2">Download Approved Leaves (PDF)</a>
+                    <a href="{{ url_for('admin.download_rejected_pdf') }}" class="btn btn-danger btn-sm me-2">Download Rejected Leaves (PDF)</a>
+                    <a href="{{ url_for('admin.download_approved_docx') }}" class="btn btn-success btn-sm me-2">Download Approved Leaves (DOCX)</a>
+                    <a href="{{ url_for('admin.download_rejected_docx') }}" class="btn btn-danger btn-sm me-2">Download Rejected Leaves (DOCX)</a>
+
+                    <a href="{{ url_for('admin.download_monthly_summary_pdf') }}" class="btn btn-info btn-sm me-2">Download Monthly Summary (PDF)</a>
+                    <a href="{{ url_for('admin.download_monthly_summary_docx') }}" class="btn btn-info btn-sm">Download Monthly Summary (DOCX)</a>
+                </div>
+                {% if leaves %}
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Reason</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for leave in leaves %}
+                                <tr>
+                                    <td>{{ leave.username }}</td>
+                                    <td>{{ leave.start_date }}</td>
+                                    <td>{{ leave.end_date }}</td>
+                                    <td>{{ leave.reason }}</td>
+                                    <td>
+                                        {% if leave.status == 'Approved' %}
+                                            <span class="badge bg-success">Approved</span>
+                                        {% elif leave.status == 'Rejected' %}
+                                            <span class="badge bg-danger">Rejected</span>
+                                        {% else %}
+                                            <span class="badge bg-warning">Pending</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <span class="text-muted">Handled by Staff</span>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <p class="text-muted">No leave requests yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
